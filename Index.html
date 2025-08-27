@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css.css">
+    <title>Convite Especial</title>
+    
+</head>
+<body>
+
+    <div class="container">
+        <h1>Vai me levar no cinema???</h1>
+        <div class="button-container">
+            <button id="simBtn">Sim</button>
+            <button id="nãoBtn">Não</button>
+        </div>
+        <div id="heartLoader">Carregando...</div>
+        <div id="resultContainer">🎉Ebaaa já estou me arrumando!🎉</div>
+    </div>
+
+    <script>
+        const nãoBtn = document.getElementById("nãoBtn");
+        const simBtn = document.getElementById("simBtn");
+        const heartLoader = document.getElementById("heartLoader");
+        const resultContainer = document.getElementById("resultContainer");
+
+        nãoBtn.addEventListener("mouseover", () => {
+            const newX = Math.random() * (window.innerWidth - nãoBtn.offsetWidth);
+            const newY = Math.random() * (window.innerHeight - nãoBtn.offsetHeight);
+
+            nãoBtn.style.position = "absolute";
+            nãoBtn.style.left = `${newX}px`;
+            nãoBtn.style.top = `${newY}px`;
+        });
+
+        simBtn.addEventListener("click", () => {
+            heartLoader.style.display = "block";
+
+            setTimeout(() => {
+                heartLoader.style.display = "none";
+                resultContainer.style.display = "block";
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
